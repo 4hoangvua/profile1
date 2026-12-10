@@ -3,122 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trần Đình Hoàng | Full-stack Developer & AI Researcher</title>
+    <title>Trần Đình Hoàng — Full-stack Developer &amp; Local AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Ambient Animated Background -->
-    <div class="bg-ambient">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-    <div class="bg-grid"></div>
-
-    <!-- Floating Glass Navbar -->
-    <header>
-        <a href="#" class="logo">
-            <span class="logo-dot"></span>
-            HOANG.DEV
-        </a>
-        <nav>
-            <a href="#about">Giới thiệu</a>
-            <a href="#skills">Kỹ năng</a>
-            <a href="#projects">Dự án</a>
-            <a href="#contact">Liên hệ</a>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo">hoang.dev</a>
+            <div class="header-right">
+                <nav aria-label="Điều hướng chính">
+                    <a href="#about">Vai trò</a>
+                    <a href="#skills">Công nghệ</a>
+                    <a href="#projects">Dự án</a>
+                    <a href="#contact">Liên hệ</a>
+                </nav>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển giao diện sáng/tối" aria-pressed="false" title="Chuyển giao diện sáng/tối">
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+            </div>
+        </div>
     </header>
 
     <main class="container">
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-grid">
-                <div>
+                <div class="hero-copy">
                     <div class="status-badge">
-                        <span>●</span> Trưởng ban Học thuật — CLB Tin học VNUF2
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Trưởng ban Học thuật — CLB Tin học VNUF2</span>
                     </div>
-                    <h1>
-                        Xin chào, mình là <br>
-                        <span class="gradient-text">Trần Đình Hoàng</span>
-                    </h1>
+                    <h1>Trần Đình Hoàng</h1>
                     <p class="hero-subtitle">
-                        Sinh viên Hệ thống thông tin (K70) tại VNUF2. Đam mê xây dựng ứng dụng Web Full-stack, kiến trúc Serverless tối ưu chi phí và nghiên cứu tích hợp mô hình AI Local.
+                        Sinh viên Hệ thống thông tin (K70) tại VNUF2. Phát triển ứng dụng Web Full-stack, kiến trúc Serverless tối ưu chi phí và nghiên cứu tích hợp mô hình AI cục bộ.
                     </p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">
-                            Khám phá dự án <span>→</span>
+                            <span>Xem dự án</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
-                        <a href="https://github.com/4hoangvua" target="_blank" class="btn btn-outline">
-                            GitHub (@4hoangvua)
+                        <a href="https://github.com/4hoangvua" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <span>GitHub (@4hoangvua)</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Interactive Profile Card -->
-                <div class="avatar-wrapper">
-                    <div class="avatar-card">
-                        <div class="avatar-inner">
-                            <div class="avatar-ring">
-                                <div class="avatar-monogram">TH</div>
-                            </div>
-                            <div class="card-meta">
-                                <h3>Trần Đình Hoàng</h3>
-                                <p class="mono">Full-stack & Local AI Dev</p>
-                            </div>
-                            <div class="card-stats">
-                                <div class="stat-box">
-                                    <span>K70</span>
-                                    <small>Hệ thống thông tin</small>
-                                </div>
-                                <div class="stat-box">
-                                    <span>VNUF2</span>
-                                    <small>Đồng Nai, Việt Nam</small>
-                                </div>
-                            </div>
+                <!-- Interactive Procedural Lab & Profile Spec Card -->
+                <aside class="profile-card" aria-label="Thông tin hồ sơ và đồ họa tương tác">
+                    <div class="sketch-frame">
+                        <canvas id="proceduralCanvas" aria-label="Đồ họa đường đồng mức và mạng nút tương tác"></canvas>
+                        <div class="sketch-toolbar">
+                            <span class="sketch-label mono">Field · 01 (di chuột / chạm để tương tác)</span>
+                            <button type="button" id="reseedSketchBtn" class="sketch-btn mono">Tạo lại</button>
                         </div>
                     </div>
-                </div>
+
+                    <div class="profile-head">
+                        <div class="profile-monogram" aria-hidden="true">TH</div>
+                        <div class="profile-id">
+                            <p class="profile-name">Trần Đình Hoàng</p>
+                            <p class="profile-handle mono">@4hoangvua</p>
+                        </div>
+                    </div>
+                    <dl class="profile-specs">
+                        <div class="spec-row">
+                            <dt>Ngành học</dt>
+                            <dd>Hệ thống thông tin · K70</dd>
+                        </div>
+                        <div class="spec-row">
+                            <dt>Đơn vị</dt>
+                            <dd>VNUF2, Đồng Nai</dd>
+                        </div>
+                        <div class="spec-row">
+                            <dt>Trọng tâm</dt>
+                            <dd>Web Full-stack &amp; Local AI</dd>
+                        </div>
+                    </dl>
+                </aside>
             </div>
         </section>
 
         <!-- About & Leadership Section -->
         <section id="about">
             <div class="section-header">
-                <span class="section-tag">// 01. About & Leadership</span>
-                <h2 class="section-title">Hành trình & Vai trò</h2>
+                <span class="section-index mono">01</span>
+                <h2 class="section-title">Hành trình &amp; Vai trò</h2>
             </div>
             <div class="about-grid">
-                <div class="glass-card">
-                    <span class="role-badge">Nhiệm kỳ 2026 – 2027</span>
+                <article class="card">
+                    <span class="meta-label mono">Nhiệm kỳ 2026 – 2027</span>
                     <h3>Trưởng ban Học thuật — CLB Tin học VNUF2</h3>
                     <p>
                         Chịu trách nhiệm tổ chức các buổi workshop chuyên môn hàng tuần, điều phối giảng viên khách mời, xây dựng hệ thống học liệu trực quan và trực tiếp hướng dẫn sinh viên ngành CNTT lẫn các ngành ngoài tiếp cận lập trình thực tế.
                     </p>
-                </div>
-                <div class="glass-card">
-                    <span class="role-badge">Học vấn & Định hướng</span>
+                </article>
+                <article class="card">
+                    <span class="meta-label mono">Học vấn &amp; Định hướng</span>
                     <h3>Sinh viên Hệ thống thông tin — VNUF2</h3>
                     <p>
                         Tập trung phát triển các nền tảng giáo dục tương tác thời gian thực, tối ưu hóa quy trình tự động hóa dữ liệu và nghiên cứu triển khai các mô hình ngôn ngữ/dịch máy đa phương tiện trực tiếp trên phần cứng cá nhân.
                     </p>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- Tech Stack Section -->
         <section id="skills">
             <div class="section-header">
-                <span class="section-tag">// 02. Tech Stack</span>
+                <span class="section-index mono">02</span>
                 <h2 class="section-title">Công nghệ sử dụng</h2>
             </div>
             <div class="skills-grid">
-                <div class="glass-card">
-                    <div class="skill-icon mono">01</div>
-                    <h3>Frontend & Mobile</h3>
+                <article class="card">
+                    <span class="skill-index mono">01</span>
+                    <h3>Frontend &amp; Mobile</h3>
                     <p>Xây dựng giao diện tương tác mượt mà, chuẩn responsive và ứng dụng đa nền tảng.</p>
                     <div class="tag-cloud">
                         <span class="tech-tag">HTML5 / CSS3</span>
@@ -127,12 +130,12 @@
                         <span class="tech-tag">React</span>
                         <span class="tech-tag">React Native</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="glass-card">
-                    <div class="skill-icon mono">02</div>
-                    <h3>Backend & Serverless</h3>
-                    <p>Thiết kế API, tự động hóa luồng dữ liệu và vận hành hệ thống không chi phí duy trì.</p>
+                <article class="card">
+                    <span class="skill-index mono">02</span>
+                    <h3>Backend &amp; Serverless</h3>
+                    <p>Thiết kế API, tự động hóa luồng dữ liệu và vận hành hệ thống tối ưu chi phí duy trì.</p>
                     <div class="tag-cloud">
                         <span class="tech-tag">Node.js</span>
                         <span class="tech-tag">Python</span>
@@ -140,10 +143,10 @@
                         <span class="tech-tag">Supabase</span>
                         <span class="tech-tag">AWS (EC2, S3)</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="glass-card">
-                    <div class="skill-icon mono">03</div>
+                <article class="card">
+                    <span class="skill-index mono">03</span>
                     <h3>Cơ sở dữ liệu</h3>
                     <p>Thiết kế lược đồ quan hệ, truy vấn tối ưu và đồng bộ dữ liệu thời gian thực.</p>
                     <div class="tag-cloud">
@@ -152,11 +155,11 @@
                         <span class="tech-tag">SQLite (sql.js)</span>
                         <span class="tech-tag">Google Sheets DB</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="glass-card">
-                    <div class="skill-icon mono">04</div>
-                    <h3>Local AI & Research</h3>
+                <article class="card">
+                    <span class="skill-index mono">04</span>
+                    <h3>Local AI &amp; Research</h3>
                     <p>Tối ưu suy luận mô hình cục bộ, fine-tuning và xử lý ngôn ngữ tự nhiên.</p>
                     <div class="tag-cloud">
                         <span class="tech-tag">CTranslate2</span>
@@ -164,128 +167,172 @@
                         <span class="tech-tag">NLLB-200</span>
                         <span class="tech-tag">Unsloth / Colab</span>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- Featured Projects Section -->
         <section id="projects">
             <div class="section-header">
-                <span class="section-tag">// 03. Featured Projects</span>
+                <span class="section-index mono">03</span>
                 <h2 class="section-title">Dự án tiêu biểu</h2>
             </div>
             <div class="projects-grid">
-                <div class="glass-card project-card">
-                    <div>
+                <article class="card project-card project-featured">
+                    <div class="project-body">
                         <div class="project-header">
-                            <span class="project-year">2026</span>
-                            <span class="mono" style="font-size: 0.8rem; color: #94a3b8;">EdTech / Realtime</span>
+                            <span class="project-year mono">2026</span>
+                            <span class="project-category mono">EdTech / Realtime</span>
                         </div>
-                        <h3>VNUF2 ITC Academic & Visual Lab</h3>
+                        <h3>VNUF2 ITC Academic &amp; Visual Lab</h3>
                         <p>
-                            Cổng thông tin học thuật và Phòng Lab Trực Quan cho CLB Tin học VNUF2. Hỗ trợ mô phỏng bài học Web & SQL trực quan, đồng bộ lớp học thời gian thực qua Supabase Realtime và hệ thống trắc nghiệm tương tác.
+                            Cổng thông tin học thuật và Phòng Lab Trực Quan cho CLB Tin học VNUF2. Hỗ trợ mô phỏng bài học Web &amp; SQL trực quan, đồng bộ lớp học thời gian thực qua Supabase Realtime và hệ thống trắc nghiệm tương tác.
                         </p>
+                    </div>
+                    <div class="project-footer">
                         <div class="tag-cloud">
                             <span class="tech-tag">Vanilla JS</span>
                             <span class="tech-tag">Tailwind CSS</span>
                             <span class="tech-tag">Supabase</span>
                             <span class="tech-tag">Apps Script</span>
                         </div>
+                        <div class="project-links">
+                            <a href="https://github.com/4hoangvua" target="_blank" rel="noopener noreferrer">
+                                <span>Xem mã nguồn</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/4hoangvua" target="_blank">Xem mã nguồn ↗</a>
-                    </div>
-                </div>
+                </article>
 
-                <div class="glass-card project-card">
-                    <div>
+                <article class="card project-card">
+                    <div class="project-body">
                         <div class="project-header">
-                            <span class="project-year">2026</span>
-                            <span class="mono" style="font-size: 0.8rem; color: #94a3b8;">NCKH / AI Pipeline</span>
+                            <span class="project-year mono">2026</span>
+                            <span class="project-category mono">NCKH / AI Pipeline</span>
                         </div>
                         <h3>Hệ thống Lồng tiếng Video Đa ngôn ngữ</h3>
                         <p>
                             Đề tài Nghiên cứu Khoa học phát triển module Dịch máy cục bộ (MT-Translation) tối ưu lượng tử hóa INT8 bằng CTranslate2, tự động chuẩn hóa đại từ nhân xưng và căn chỉnh thời lượng khớp giọng đọc TTS.
                         </p>
+                    </div>
+                    <div class="project-footer">
                         <div class="tag-cloud">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">CTranslate2</span>
                             <span class="tech-tag">NLLB-200</span>
                             <span class="tech-tag">Opus-MT</span>
                         </div>
+                        <div class="project-links">
+                            <a href="https://github.com/4hoangvua/NCKH" target="_blank" rel="noopener noreferrer">
+                                <span>Repository NCKH</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/4hoangvua/NCKH" target="_blank">Repository NCKH ↗</a>
-                    </div>
-                </div>
+                </article>
 
-                <div class="glass-card project-card">
-                    <div>
+                <article class="card project-card">
+                    <div class="project-body">
                         <div class="project-header">
-                            <span class="project-year">2026</span>
-                            <span class="mono" style="font-size: 0.8rem; color: #94a3b8;">HTML5 Game / Web Audio</span>
+                            <span class="project-year mono">2026</span>
+                            <span class="project-category mono">HTML5 Game / Web Audio</span>
                         </div>
                         <h3>Thả Diều Trí Tuệ (Single-File Game)</h3>
                         <p>
                             Trò chơi đố vui giáo dục đóng gói trọn vẹn trong một tệp HTML5 duy nhất. Tích hợp đồ họa làng quê Việt Nam vẽ bằng SVG thủ tục, chuyển động khung xương nhân vật và nhạc sáo trúc tổng hợp qua Web Audio API.
                         </p>
+                    </div>
+                    <div class="project-footer">
                         <div class="tag-cloud">
                             <span class="tech-tag">HTML5</span>
                             <span class="tech-tag">Procedural SVG</span>
                             <span class="tech-tag">Web Audio API</span>
                         </div>
+                        <div class="project-links">
+                            <a href="https://github.com/4hoangvua" target="_blank" rel="noopener noreferrer">
+                                <span>Khám phá thêm</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/4hoangvua" target="_blank">Khám phá thêm ↗</a>
-                    </div>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- Contact Section -->
         <section id="contact">
-            <div class="contact-box">
-                <span class="section-tag">// 04. Connect</span>
-                <h2>Kết nối & Hợp tác</h2>
-                <p>
-                    Luôn sẵn sàng trao đổi về phát triển Web, giải pháp tự động hóa Serverless, nghiên cứu AI hoặc các hoạt động học thuật sinh viên.
-                </p>
-                <div class="social-row">
-                    <a href="https://github.com/4hoangvua" target="_blank" class="btn btn-primary">
-                        GitHub: 4hoangvua
-                    </a>
-                    <a href="https://hoangtran.name.vn" target="_blank" class="btn btn-outline">
-                        hoangtran.name.vn
-                    </a>
+            <div class="section-header">
+                <span class="section-index mono">04</span>
+                <h2 class="section-title">Kết nối &amp; Hợp tác</h2>
+            </div>
+            <div class="contact-panel">
+                <div class="contact-info">
+                    <p class="contact-lead">
+                        Sẵn sàng trao đổi về phát triển Web, giải pháp tự động hóa Serverless, nghiên cứu Local AI hoặc các hoạt động học thuật sinh viên.
+                    </p>
+                    <div class="social-row">
+                        <a href="https://github.com/4hoangvua" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <span>GitHub: 4hoangvua</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a href="https://hoangtran.name.vn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <span>hoangtran.name.vn</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Form gửi lời chúc -->
                 <form id="wishForm" class="wish-form" novalidate>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="senderName">Tên của bạn</label>
-                            <input type="text" id="senderName" name="senderName" placeholder="Nhập tên của bạn" required>
+                            <label for="mssv">MSSV</label>
+                            <input type="text" id="mssv" name="mssv" placeholder="Nhập MSSV của bạn" required>
                         </div>
                         <div class="form-group">
-                            <label for="senderEmail">Email (không bắt buộc)</label>
-                            <input type="email" id="senderEmail" name="senderEmail" placeholder="email@example.com">
+                            <label for="ho_ten">Họ và tên</label>
+                            <input type="text" id="ho_ten" name="ho_ten" placeholder="Nhập họ và tên" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email (không bắt buộc)</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="nguoi_nhan">Người nhận</label>
+                            <input type="text" id="nguoi_nhan" name="nguoi_nhan" value="CaLop" placeholder="CaLop">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="wishMessage">Lời chúc / Lời nhắn</label>
-                        <textarea id="wishMessage" name="wishMessage" rows="3" placeholder="Viết lời chúc của bạn tại đây..." required></textarea>
+                        <label for="noi_dung">Nội dung lời chúc</label>
+                        <textarea id="noi_dung" name="noi_dung" rows="3" placeholder="Nhập lời nhắn của bạn" required></textarea>
                     </div>
                     <button type="submit" id="wishSubmitBtn" class="btn btn-primary form-submit">
                         Gửi lời chúc
                     </button>
                     <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
                 </form>
+
+                <!-- Danh sách lời chúc từ Google Sheet -->
+                <div class="wish-board">
+                    <div class="wish-board-header">
+                        <h3>Lời chúc đã gửi</h3>
+                        <button type="button" id="refreshWishesBtn" class="btn btn-outline wish-refresh-btn">Tải lại</button>
+                    </div>
+                    <div id="wishList" class="wish-list" aria-live="polite">
+                        <p class="wish-empty">Đang tải danh sách lời chúc...</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>© 2026 Trần Đình Hoàng — Được thiết kế & lập trình bằng HTML5 & CSS3 thuần túy.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Trần Đình Hoàng — HTML5, CSS3 &amp; Vanilla JS.</p>
+        </div>
     </footer>
 
     <script src="app.js" defer></script>
