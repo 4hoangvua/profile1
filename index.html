@@ -19,6 +19,7 @@
                     <a href="#about">Vai trò</a>
                     <a href="#skills">Công nghệ</a>
                     <a href="#projects">Dự án</a>
+                    <a href="#docs">Tài liệu</a>
                     <a href="#contact">Liên hệ</a>
                 </nav>
                 <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển giao diện sáng/tối" aria-pressed="false" title="Chuyển giao diện sáng/tối">
@@ -260,10 +261,33 @@
             </div>
         </section>
 
+        <!-- Docs Sharing Section (Chỉ đọc) -->
+        <section id="docs">
+            <div class="section-header">
+                <span class="section-index mono">04</span>
+                <h2 class="section-title">Góc Chia sẻ Tài liệu</h2>
+            </div>
+
+            <div class="docs-toolbar">
+                <input type="search" id="docSearchInput" placeholder="Tìm theo tiêu đề tài liệu..." aria-label="Tìm theo tiêu đề tài liệu">
+                <select id="docSubjectFilter" aria-label="Lọc theo môn học">
+                    <option value="">Tất cả môn học</option>
+                </select>
+                <select id="docTypeFilter" aria-label="Lọc theo loại file">
+                    <option value="">Tất cả loại file</option>
+                </select>
+                <span id="docResultCount" class="docs-count mono">0 tài liệu</span>
+            </div>
+
+            <div id="docsGrid" class="docs-grid" aria-live="polite">
+                <p class="wish-empty">Đang tải tài liệu...</p>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section id="contact">
             <div class="section-header">
-                <span class="section-index mono">04</span>
+                <span class="section-index mono">05</span>
                 <h2 class="section-title">Kết nối &amp; Hợp tác</h2>
             </div>
             <div class="contact-panel">
@@ -332,9 +356,35 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>© 2026 Trần Đình Hoàng — HTML5, CSS3 &amp; Vanilla JS.</p>
+            <a href="admin.html" class="footer-admin-link">Quản trị</a>
         </div>
     </footer>
 
+    <!-- Modal xem chi tiết tài liệu -->
+    <dialog id="docModal" class="modal" aria-labelledby="docModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span id="docModalCode" class="doc-code mono"></span>
+                    <h3 id="docModalTitle">Chi tiết tài liệu</h3>
+                </div>
+                <button type="button" id="closeDocModalBtn" class="modal-close" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="doc-badges">
+                    <span id="docModalSubject" class="doc-type-badge"></span>
+                    <span id="docModalType" class="doc-type-badge"></span>
+                </div>
+                <p id="docModalDesc"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="closeDocModalFootBtn" class="btn btn-outline btn-sm">Đóng</button>
+                <a id="docModalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Mở liên kết</a>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="config.js" defer></script>
     <script src="app.js" defer></script>
 </body>
 </html>

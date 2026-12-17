@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị nội dung — Trần Đình Hoàng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">hoang.dev / admin</a>
+            <div class="header-right">
+                <nav aria-label="Điều hướng quản trị">
+                    <a href="index.html">← Trang Profile</a>
+                </nav>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển giao diện sáng/tối" aria-pressed="false" title="Chuyển giao diện sáng/tối">
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-main">
+        <!-- Màn hình đăng nhập Admin -->
+        <section id="loginView" class="card login-card">
+            <div>
+                <span class="section-index mono">ADMIN</span>
+                <h1 class="section-title">Đăng nhập Quản trị</h1>
+            </div>
+            <p class="admin-item-sub">
+                Nhập Admin Key được cấu hình trong Script Properties của Google Apps Script để quản lý Tài liệu và Lời chúc.
+            </p>
+            <form id="loginForm" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label for="adminKeyInput">Admin Key</label>
+                    <input type="password" id="adminKeyInput" name="adminKey" placeholder="Nhập Admin Key..." autocomplete="current-password">
+                </div>
+                <div class="login-actions">
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary">Đăng nhập</button>
+                    <button type="button" id="enterDemoBtn" class="btn btn-outline">Dùng thử chế độ Demo cục bộ</button>
+                </div>
+                <p id="loginStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Giao diện Bảng điều khiển Quản trị -->
+        <section id="dashboardView" hidden>
+            <div id="demoBanner" class="demo-banner" hidden>
+                <span><strong>Chế độ Demo cục bộ:</strong> Dữ liệu lưu tạm trong trình duyệt (localStorage), chưa đồng bộ lên Google Sheet.</span>
+                <button type="button" id="resetDemoBtn" class="btn btn-outline btn-sm">Khôi phục dữ liệu mẫu</button>
+            </div>
+
+            <div class="wish-board-header">
+                <div>
+                    <span class="section-index mono">DASHBOARD</span>
+                    <h1 class="section-title">Quản trị Nội dung</h1>
+                </div>
+                <div class="admin-item-actions">
+                    <button type="button" id="reloadAllBtn" class="btn btn-outline btn-sm">Tải lại</button>
+                    <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Đăng xuất</button>
+                </div>
+            </div>
+
+            <p id="adminStatus" class="form-status" role="status" aria-live="polite"></p>
+
+            <!-- Thống kê nhanh -->
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <span id="statTotalDocs" class="stat-value">0</span>
+                    <span class="stat-label">Tổng tài liệu</span>
+                </div>
+                <div class="card stat-card">
+                    <span id="statPublicDocs" class="stat-value">0</span>
+                    <span class="stat-label">Tài liệu công khai</span>
+                </div>
+                <div class="card stat-card">
+                    <span id="statTotalWishes" class="stat-value">0</span>
+                    <span class="stat-label">Tổng lời chúc</span>
+                </div>
+                <div class="card stat-card">
+                    <span id="statVisibleWishes" class="stat-value">0</span>
+                    <span class="stat-label">Lời chúc đang hiện</span>
+                </div>
+            </div>
+
+            <!-- 2 Tab chuẩn ARIA -->
+            <div class="tabs-bar" role="tablist" aria-label="Danh mục quản trị">
+                <button type="button" id="tabBtnDocs" class="tab-btn" role="tab" aria-selected="true" aria-controls="panelDocs">
+                    Tài liệu học tập
+                </button>
+                <button type="button" id="tabBtnWishes" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWishes">
+                    Lời chúc
+                </button>
+            </div>
+
+            <!-- Tab 1: Tài liệu -->
+            <div id="panelDocs" role="tabpanel" aria-labelledby="tabBtnDocs">
+                <div class="admin-toolbar">
+                    <input type="search" id="adminDocSearch" placeholder="Tìm theo mã hoặc tiêu đề..." aria-label="Tìm tài liệu">
+                    <select id="adminDocSubjectFilter" aria-label="Lọc theo môn học">
+                        <option value="">Tất cả môn học</option>
+                    </select>
+                    <select id="adminDocTypeFilter" aria-label="Lọc theo loại file">
+                        <option value="">Tất cả loại file</option>
+                    </select>
+                    <select id="adminDocPublicFilter" aria-label="Lọc trạng thái công khai">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="true">Công khai</option>
+                        <option value="false">Nháp</option>
+                    </select>
+                    <button type="button" id="openCreateDocBtn" class="btn btn-primary btn-sm">+ Thêm tài liệu</button>
+                </div>
+                <div id="adminDocsList" class="admin-list"></div>
+            </div>
+
+            <!-- Tab 2: Lời chúc -->
+            <div id="panelWishes" role="tabpanel" aria-labelledby="tabBtnWishes" hidden>
+                <div class="admin-toolbar">
+                    <input type="search" id="adminWishSearch" placeholder="Tìm theo MSSV, tên, email, nội dung..." aria-label="Tìm lời chúc">
+                    <select id="adminWishVisibleFilter" aria-label="Lọc trạng thái hiển thị">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="true">Đang hiện</option>
+                        <option value="false">Đang ẩn</option>
+                    </select>
+                </div>
+                <div id="adminWishesList" class="admin-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Thêm / Sửa Tài liệu -->
+    <dialog id="docFormModal" class="modal" aria-labelledby="docFormTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="docFormTitle">Thêm tài liệu</h3>
+                <button type="button" id="closeDocFormModal" class="modal-close" aria-label="Đóng">&times;</button>
+            </div>
+            <form id="docForm" class="modal-form" novalidate>
+                <div id="docCodeGroup" class="form-group" hidden>
+                    <label for="docMaInput">Mã tài liệu (bất biến)</label>
+                    <input type="text" id="docMaInput" name="ma" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="docTitleInput">Tiêu đề *</label>
+                    <input type="text" id="docTitleInput" name="tieu_de" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="docSubjectInput">Môn học *</label>
+                        <input type="text" id="docSubjectInput" name="mon_hoc" placeholder="VD: Lập trình Web" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="docTypeInput">Loại file *</label>
+                        <select id="docTypeInput" name="loai_file" required>
+                            <option value="Slide">Slide</option>
+                            <option value="PDF">PDF</option>
+                            <option value="Doc">Doc</option>
+                            <option value="Code">Code</option>
+                            <option value="Video">Video</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="docLinkInput">Link tài liệu (http/https)</label>
+                    <input type="url" id="docLinkInput" name="link" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="docDescInput">Mô tả</label>
+                    <textarea id="docDescInput" name="mo_ta" rows="3"></textarea>
+                </div>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="docPublicInput" name="cong_khai" checked>
+                    <span>Công khai trên trang Profile</span>
+                </label>
+                <p id="docFormStatus" class="form-status" role="status" aria-live="polite"></p>
+                <div class="modal-footer">
+                    <button type="button" id="cancelDocFormBtn" class="btn btn-outline btn-sm">Hủy</button>
+                    <button type="submit" id="saveDocBtn" class="btn btn-primary btn-sm">Lưu tài liệu</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Modal Sửa Lời chúc -->
+    <dialog id="wishFormModal" class="modal" aria-labelledby="wishFormTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="wishFormTitle">Sửa lời chúc</h3>
+                <button type="button" id="closeWishFormModal" class="modal-close" aria-label="Đóng">&times;</button>
+            </div>
+            <form id="wishEditForm" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label for="wishIdInput">ID (bất biến)</label>
+                    <input type="text" id="wishIdInput" name="id" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishMssvInput">MSSV *</label>
+                        <input type="text" id="wishMssvInput" name="mssv" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wishNameInput">Họ và tên *</label>
+                        <input type="text" id="wishNameInput" name="ho_ten" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishEmailInput">Email</label>
+                        <input type="email" id="wishEmailInput" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="wishTargetInput">Người nhận</label>
+                        <input type="text" id="wishTargetInput" name="nguoi_nhan">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="wishContentInput">Nội dung *</label>
+                    <textarea id="wishContentInput" name="noi_dung" rows="3" required></textarea>
+                </div>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="wishVisibleInput" name="hien_thi" checked>
+                    <span>Hiển thị công khai</span>
+                </label>
+                <p id="wishFormStatus" class="form-status" role="status" aria-live="polite"></p>
+                <div class="modal-footer">
+                    <button type="button" id="cancelWishFormBtn" class="btn btn-outline btn-sm">Hủy</button>
+                    <button type="submit" id="saveWishBtn" class="btn btn-primary btn-sm">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Modal xác nhận xóa -->
+    <dialog id="confirmDeleteModal" class="modal" aria-labelledby="confirmDeleteTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="confirmDeleteTitle">Xác nhận xóa</h3>
+                <button type="button" id="closeConfirmModal" class="modal-close" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmDeleteText">Bạn có chắc muốn xóa mục này? Thao tác không thể hoàn tác.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancelDeleteBtn" class="btn btn-outline btn-sm">Hủy</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Xóa vĩnh viễn</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="config.js" defer></script>
+    <script src="admin.js" defer></script>
+</body>
+</html>

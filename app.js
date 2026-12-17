@@ -1,23 +1,12 @@
 // Đợi DOM tải xong mới gắn các sự kiện tương tác
 document.addEventListener('DOMContentLoaded', () => {
-    // Quản lý chế độ Dark / Light và lưu tùy chọn vào localStorage
-    const themeToggle = document.getElementById('themeToggle');
-    const rootEl = document.documentElement;
-    const savedTheme = localStorage.getItem('theme');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    const applyTheme = (theme) => {
-        if (theme === 'dark') {
-            rootEl.setAttribute('data-theme', 'dark');
-        } else {
-            rootEl.removeAttribute('data-theme');
+    // Quản lý chế độ Dark / Light dùng chung từ config.js
+    const canvas = document.getElementById('proceduralCanvas');
+    initThemeToggle(() => {
+        if (canvas && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            canvas.dispatchEvent(new Event('click'));
         }
-        if (themeToggle) {
-            themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-        }
-    };
-
-    applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+    });
 
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('header nav a');
@@ -43,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveNav();
 
     // Đồ họa thủ tục (Procedural Ink Field) trong thẻ Hero
-    const canvas = document.getElementById('proceduralCanvas');
     const reseedBtn = document.getElementById('reseedSketchBtn');
 
     if (canvas) {
@@ -86,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Vẽ một khung hình đồ họa mực trên giấy (tự thích ứng Dark/Light)
         const drawFrame = () => {
-            const isDark = rootEl.getAttribute('data-theme') === 'dark';
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             const contourColor = isDark ? 'rgba(239, 233, 222, 0.06)' : 'rgba(31, 27, 22, 0.06)';
             const inkRgb = isDark ? '239, 233, 222' : '31, 27, 22';
             const accentRgb = isDark ? '224, 108, 58' : '184, 74, 28';
@@ -203,24 +191,203 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            applyTheme(nextTheme);
-            localStorage.setItem('theme', nextTheme);
-            if (canvas && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                canvas.dispatchEvent(new Event('click'));
-            }
+    // =========================================================
+    // 1. GÓC CHIA SẺ TÀI LIỆU (CHỈ ĐỌC)
+    // =========================================================
+    const docsGrid = document.getElementById('docsGrid');
+    const docSearchInput = document.getElementById('docSearchInput');
+    const docSubjectFilter = document.getElementById('docSubjectFilter');
+    const docTypeFilter = document.getElementById('docTypeFilter');
+    const docResultCount = document.getElementById('docResultCount');
+
+    const docModal = document.getElementById('docModal');
+    const docModalCode = document.getElementById('docModalCode');
+    const docModalTitle = document.getElementById('docModalTitle');
+    const docModalSubject = document.getElementById('docModalSubject');
+    const docModalType = document.getElementById('docModalType');
+    const docModalDesc = document.getElementById('docModalDesc');
+    const docModalLink = document.getElementById('docModalLink');
+    const closeDocModalBtn = document.getElementById('closeDocModalBtn');
+    const closeDocModalFootBtn = document.getElementById('closeDocModalFootBtn');
+
+    let allPublicDocs = [];
+
+    const populateDocFilters = (items) => {
+        if (!docSubjectFilter || !docTypeFilter) return;
+        const subjects = [...new Set(items.map((d) => d.mon_hoc).filter(Boolean))].sort();
+        const types = [...new Set(items.map((d) => d.loai_file).filter(Boolean))].sort();
+
+        docSubjectFilter.innerHTML = '<option value="">Tất cả môn học</option>';
+        subjects.forEach((s) => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            docSubjectFilter.appendChild(opt);
+        });
+
+        docTypeFilter.innerHTML = '<option value="">Tất cả loại file</option>';
+        types.forEach((t) => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.textContent = t;
+            docTypeFilter.appendChild(opt);
+        });
+    };
+
+    const openDocModal = (doc) => {
+        if (!docModal) return;
+        docModalCode.textContent = doc.ma || '';
+        docModalTitle.textContent = doc.tieu_de || '';
+        docModalSubject.textContent = doc.mon_hoc || '';
+        docModalType.textContent = doc.loai_file || '';
+        docModalDesc.textContent = doc.mo_ta || 'Không có mô tả chi tiết.';
+
+        const safeHref = getSafeUrl(doc.link);
+        if (safeHref) {
+            docModalLink.href = safeHref;
+            docModalLink.style.display = 'inline-flex';
+        } else {
+            docModalLink.removeAttribute('href');
+            docModalLink.style.display = 'none';
+        }
+
+        if (typeof docModal.showModal === 'function') {
+            docModal.showModal();
+        }
+    };
+
+    const closeDocModal = () => {
+        if (docModal && docModal.open) {
+            docModal.close();
+        }
+    };
+
+    if (closeDocModalBtn) closeDocModalBtn.addEventListener('click', closeDocModal);
+    if (closeDocModalFootBtn) closeDocModalFootBtn.addEventListener('click', closeDocModal);
+    if (docModal) {
+        docModal.addEventListener('click', (e) => {
+            if (e.target === docModal) closeDocModal();
         });
     }
 
-    // Xử lý Form gửi lời chúc
+    const renderDocs = () => {
+        if (!docsGrid) return;
+        const keyword = (docSearchInput?.value || '').trim().toLowerCase();
+        const subject = docSubjectFilter?.value || '';
+        const type = docTypeFilter?.value || '';
+
+        const filtered = allPublicDocs.filter((doc) => {
+            const matchTitle = !keyword || String(doc.tieu_de || '').toLowerCase().includes(keyword);
+            const matchSubject = !subject || doc.mon_hoc === subject;
+            const matchType = !type || doc.loai_file === type;
+            return matchTitle && matchSubject && matchType;
+        });
+
+        if (docResultCount) {
+            docResultCount.textContent = `${filtered.length} tài liệu`;
+        }
+
+        docsGrid.innerHTML = '';
+        if (filtered.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'wish-empty';
+            empty.textContent = 'Không tìm thấy tài liệu phù hợp.';
+            docsGrid.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach((doc) => {
+            const card = document.createElement('article');
+            card.className = 'card doc-card';
+            card.tabIndex = 0;
+
+            const top = document.createElement('div');
+            const badges = document.createElement('div');
+            badges.className = 'doc-badges';
+
+            const code = document.createElement('span');
+            code.className = 'doc-code mono';
+            code.textContent = doc.ma || '';
+
+            const badge = document.createElement('span');
+            badge.className = 'doc-type-badge';
+            badge.textContent = doc.loai_file || 'Tài liệu';
+
+            badges.appendChild(code);
+            badges.appendChild(badge);
+
+            const title = document.createElement('h3');
+            title.className = 'doc-title';
+            title.textContent = doc.tieu_de || '';
+
+            const desc = document.createElement('p');
+            desc.className = 'doc-desc';
+            desc.textContent = doc.mo_ta || '';
+
+            top.appendChild(badges);
+            top.appendChild(title);
+            top.appendChild(desc);
+
+            const foot = document.createElement('div');
+            foot.className = 'doc-meta-foot';
+            const subj = document.createElement('span');
+            subj.textContent = doc.mon_hoc || '';
+            const hint = document.createElement('span');
+            hint.textContent = 'Xem chi tiết →';
+            foot.appendChild(subj);
+            foot.appendChild(hint);
+
+            card.appendChild(top);
+            card.appendChild(foot);
+
+            card.addEventListener('click', () => openDocModal(doc));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openDocModal(doc);
+                }
+            });
+
+            docsGrid.appendChild(card);
+        });
+    };
+
+    const loadDocs = async () => {
+        if (!docsGrid) return;
+
+        if (!isGasConfigured()) {
+            allPublicDocs = SAMPLE_DOCS.filter((d) => d.cong_khai);
+            populateDocFilters(allPublicDocs);
+            renderDocs();
+            return;
+        }
+
+        try {
+            const res = await fetch(`${GAS_WEBAPP_URL}?action=docs`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const result = await res.json();
+            const items = Array.isArray(result.items) ? result.items : [];
+            allPublicDocs = items.filter((d) => d.cong_khai !== false);
+            populateDocFilters(allPublicDocs);
+            renderDocs();
+        } catch (err) {
+            allPublicDocs = SAMPLE_DOCS.filter((d) => d.cong_khai);
+            populateDocFilters(allPublicDocs);
+            renderDocs();
+        }
+    };
+
+    if (docSearchInput) docSearchInput.addEventListener('input', renderDocs);
+    if (docSubjectFilter) docSubjectFilter.addEventListener('change', renderDocs);
+    if (docTypeFilter) docTypeFilter.addEventListener('change', renderDocs);
+    loadDocs();
+
+    // =========================================================
+    // 2. FORM & BẢNG LỜI CHÚC CÔNG KHAI
+    // =========================================================
     const wishForm = document.getElementById('wishForm');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('wishSubmitBtn');
-
-    // Dán URL Web App dùng chung của CLB vào đây
-    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCwkM7UbQWm6ENnhFUMXIpIbXqGOr-3JSsI6a-pPNTDMsec57sXYWTnA3CCYCzjr2Q/exec';
 
     if (wishForm && formStatus && submitBtn) {
         const showStatus = (message, type) => {
@@ -237,7 +404,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const nguoi_nhan = wishForm.nguoi_nhan.value.trim() || 'CaLop';
             const noi_dung = wishForm.noi_dung.value.trim();
 
-            // Kiểm tra dữ liệu đầu vào trước khi gửi
             if (!mssv) {
                 showStatus('Vui lòng nhập MSSV của bạn.', 'is-error');
                 wishForm.mssv.focus();
@@ -262,11 +428,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Khóa nút gửi trong lúc đang xử lý
             submitBtn.disabled = true;
             showStatus('Đang gửi lời chúc...', '');
 
             const payload = {
+                action: 'create_wish',
                 mssv,
                 ho_ten,
                 email,
@@ -275,8 +441,8 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             try {
-                if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL === '[DÁN_LINK_WEB_APP_CLB]') {
-                    showStatus('Bạn chưa dán Link Web App của CLB vào biến GAS_WEBAPP_URL trong app.js.', 'is-error');
+                if (!isGasConfigured()) {
+                    showStatus('Chế độ xem trước: Chưa dán link /exec vào config.js nên chưa lưu lên Google Sheet.', 'is-error');
                     return;
                 }
 
@@ -293,6 +459,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     throw new Error(`HTTP ${response.status}`);
                 }
 
+                const resJson = await response.json();
+                if (!resJson.ok) {
+                    throw new Error(resJson.error || 'Lỗi từ máy chủ');
+                }
+
                 showStatus(`Cảm ơn ${ho_ten}! Lời chúc đã được gửi thành công.`, 'is-success');
                 wishForm.reset();
                 wishForm.nguoi_nhan.value = 'CaLop';
@@ -305,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Tải và hiển thị danh sách lời chúc từ Google Sheet (doGet)
+    // Tải và hiển thị danh sách lời chúc công khai (ẩn mssv, email; chỉ hiện hien_thi = TRUE)
     const wishListEl = document.getElementById('wishList');
     const refreshWishesBtn = document.getElementById('refreshWishesBtn');
 
@@ -318,11 +489,54 @@ document.addEventListener('DOMContentLoaded', () => {
         wishListEl.appendChild(p);
     };
 
+    const renderWishItems = (list) => {
+        if (!wishListEl) return;
+        const visibleList = list.filter((item) => item.hien_thi !== false);
+        if (visibleList.length === 0) {
+            renderWishEmpty('Chưa có lời chúc nào. Hãy là người đầu tiên gửi nhé!');
+            return;
+        }
+
+        wishListEl.innerHTML = '';
+        visibleList.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'wish-item';
+
+            const meta = document.createElement('div');
+            meta.className = 'wish-item-meta';
+
+            const author = document.createElement('span');
+            author.className = 'wish-author';
+            author.textContent = item.ho_ten || 'Ẩn danh';
+
+            const target = document.createElement('span');
+            target.className = 'wish-target mono';
+            target.textContent = `Gửi: ${item.nguoi_nhan || 'CaLop'}`;
+
+            const content = document.createElement('p');
+            content.className = 'wish-content';
+            content.textContent = item.noi_dung || '';
+
+            const time = document.createElement('small');
+            time.className = 'wish-time mono';
+            time.textContent = item.thoi_gian || '';
+
+            meta.appendChild(author);
+            meta.appendChild(target);
+            card.appendChild(meta);
+            card.appendChild(content);
+            if (item.thoi_gian) {
+                card.appendChild(time);
+            }
+            wishListEl.appendChild(card);
+        });
+    };
+
     const loadWishes = async () => {
         if (!wishListEl) return;
 
-        if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL === '[DÁN_LINK_WEB_APP_CLB]') {
-            renderWishEmpty('Chưa cấu hình Link Web App của CLB trong app.js.');
+        if (!isGasConfigured()) {
+            renderWishItems(SAMPLE_WISHES);
             return;
         }
 
@@ -335,44 +549,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const result = await response.json();
-            if (!result.ok || !Array.isArray(result.data) || result.data.length === 0) {
+            if (!result.ok || !Array.isArray(result.data)) {
                 renderWishEmpty('Chưa có lời chúc nào. Hãy là người đầu tiên gửi nhé!');
                 return;
             }
 
-            wishListEl.innerHTML = '';
-            result.data.forEach((item) => {
-                const card = document.createElement('article');
-                card.className = 'wish-item';
-
-                const meta = document.createElement('div');
-                meta.className = 'wish-item-meta';
-
-                const author = document.createElement('span');
-                author.className = 'wish-author';
-                author.textContent = item.ho_ten || 'Ẩn danh';
-
-                const target = document.createElement('span');
-                target.className = 'wish-target mono';
-                target.textContent = `Gửi: ${item.nguoi_nhan || 'CaLop'}`;
-
-                const content = document.createElement('p');
-                content.className = 'wish-content';
-                content.textContent = item.noi_dung || '';
-
-                const time = document.createElement('small');
-                time.className = 'wish-time mono';
-                time.textContent = item.thoi_gian || '';
-
-                meta.appendChild(author);
-                meta.appendChild(target);
-                card.appendChild(meta);
-                card.appendChild(content);
-                if (item.thoi_gian) {
-                    card.appendChild(time);
-                }
-                wishListEl.appendChild(card);
-            });
+            renderWishItems(result.data);
         } catch (error) {
             renderWishEmpty('Không thể tải danh sách lời chúc lúc này.');
         }
